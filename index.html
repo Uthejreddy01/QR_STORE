@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Find any product in our store in seconds."/>
+<meta name="theme-color" content="#1a6b3c"/>
+<title>Store Guide – Smart Shopping Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<noscript><p style="text-align:center;padding:2rem">Please enable JavaScript to use Store Guide.</p></noscript>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#1a6b3c;--green2:#22854c;--green3:#e8f5ee;
+  --accent:#f59e0b;--red:#e53e3e;
+  --bg:#f4f7f5;--card:#fff;--border:#e2e8e5;
+  --txt:#1a2e25;--txt2:#4a6355;--txt3:#8aaa97;
+  --shadow:0 2px 12px rgba(26,107,60,.10);
+  --radius:14px;
+}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;padding-bottom:80px}
+
+/* ANNOUNCEMENT */
+.ann{background:var(--green);color:#fff;text-align:center;font-size:.78rem;font-weight:700;padding:7px 12px;letter-spacing:.3px}
+.ann span{background:rgba(255,255,255,.2);border-radius:20px;padding:2px 9px;margin-left:4px}
+
+/* HEADER */
+.hdr{background:#fff;box-shadow:0 2px 16px rgba(26,107,60,.08);position:sticky;top:0;z-index:100;padding:10px 14px 10px}
+.hdr-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.logo{display:flex;align-items:center;gap:9px}
+.logo-icon{font-size:1.6rem;background:var(--green3);border-radius:12px;padding:5px 8px;line-height:1}
+.logo-txt h1{font-size:1.1rem;font-weight:900;color:var(--green);line-height:1}
+.logo-txt p{font-size:.58rem;font-weight:700;color:var(--txt3);letter-spacing:1.5px}
+.hdr-btns{display:flex;gap:7px}
+.hbtn{background:var(--green3);border:none;border-radius:20px;padding:7px 13px;font-size:.78rem;font-weight:700;color:var(--green);cursor:pointer;display:flex;align-items:center;gap:5px;font-family:'Nunito',sans-serif;position:relative}
+.hbtn:active{transform:scale(.96)}
+.hbtn-badge{background:var(--red);color:#fff;border-radius:50%;width:18px;height:18px;font-size:.65rem;display:flex;align-items:center;justify-content:center;font-weight:900}
+.srch-wrap{position:relative;display:flex;align-items:center}
+.srch-ico{position:absolute;left:13px;font-size:1rem;pointer-events:none}
+#si{width:100%;padding:11px 44px 11px 38px;border:2px solid var(--border);border-radius:25px;font-size:.9rem;font-family:'Nunito',sans-serif;color:var(--txt);background:#fafcfb;outline:none;transition:border .2s}
+#si:focus{border-color:var(--green)}
+.clr{position:absolute;right:10px;background:none;border:none;font-size:.9rem;cursor:pointer;color:var(--txt3);padding:4px;display:none}
+.clr.show{display:flex}
+
+/* CATEGORIES */
+.cat-sec{background:#fff;border-bottom:1px solid var(--border);padding:0 0 2px}
+.cat-scrl{overflow-x:auto;padding:8px 14px;scrollbar-width:none}
+.cat-scrl::-webkit-scrollbar{display:none}
+.cat-track{display:flex;gap:8px;width:max-content}
+.cat-btn{border:2px solid var(--border);background:#fff;border-radius:20px;padding:6px 14px;font-size:.78rem;font-weight:700;color:var(--txt2);cursor:pointer;white-space:nowrap;font-family:'Nunito',sans-serif;transition:all .18s}
+.cat-btn.act{background:var(--green);border-color:var(--green);color:#fff}
+.cat-btn:active{transform:scale(.95)}
+
+/* FLOOR TABS */
+.floor-tabs{display:flex;gap:8px;padding:10px 14px 0;overflow-x:auto;scrollbar-width:none}
+.floor-tabs::-webkit-scrollbar{display:none}
+.ftab{border:2px solid var(--border);background:#fff;border-radius:20px;padding:5px 14px;font-size:.76rem;font-weight:800;color:var(--txt2);cursor:pointer;white-space:nowrap;font-family:'Nunito',sans-serif;transition:all .18s}
+.ftab.act{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* MAIN */
+.content{padding:0 14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:14px 0 10px}
+.scard{background:var(--card);border-radius:var(--radius);padding:10px 6px;text-align:center;box-shadow:var(--shadow)}
+.snum{font-size:1.2rem;font-weight:900;color:var(--green)}
+.slbl{font-size:.65rem;font-weight:700;color:var(--txt3);margin-top:2px}
+.res-hdr{display:flex;align-items:center;justify-content:space-between;padding:4px 0 10px}
+.sec-ttl{font-size:1rem;font-weight:900;color:var(--txt)}
+.res-cnt{font-size:.75rem;font-weight:700;color:var(--txt3);background:var(--green3);padding:3px 10px;border-radius:20px}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:13px;cursor:pointer;border:2px solid transparent;transition:all .18s;position:relative;overflow:hidden}
+.card:active{transform:scale(.97)}
+.card.added{border-color:var(--green)}
+.c-emoji{font-size:2rem;margin-bottom:6px;display:block}
+.c-name{font-size:.88rem;font-weight:800;color:var(--txt);line-height:1.3;margin-bottom:4px}
+.c-cat{font-size:.68rem;font-weight:700;color:var(--green);background:var(--green3);padding:2px 8px;border-radius:10px;display:inline-block;margin-bottom:6px}
+.c-loc{font-size:.7rem;color:var(--txt3);font-weight:600}
+.c-loc span{color:var(--accent);font-weight:800}
+.c-add{position:absolute;bottom:10px;right:10px;background:var(--green);color:#fff;border:none;border-radius:50%;width:28px;height:28px;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:900;transition:all .15s}
+.card.added .c-add{background:var(--red)}
+.card.added .c-add::after{content:'✓'}
+.card:not(.added) .c-add::after{content:'+'}
+
+/* EMPTY */
+.empty{display:none;text-align:center;padding:50px 20px}
+.empty.show{display:block}
+.empty-ico{font-size:3rem;margin-bottom:10px}
+.empty-ttl{font-size:1.1rem;font-weight:900;color:var(--txt);margin-bottom:6px}
+.empty-sub{font-size:.85rem;color:var(--txt3)}
+
+/* BOTTOM NAV */
+.bnav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--border);display:flex;z-index:100;padding:4px 0 6px}
+.nbtn{flex:1;border:none;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.62rem;font-weight:800;color:var(--txt3);cursor:pointer;padding:4px 0;font-family:'Nunito',sans-serif;position:relative;transition:color .15s}
+.nbtn.act{color:var(--green)}
+.nicon{font-size:1.3rem;line-height:1}
+.nbadge{position:absolute;top:0;right:calc(50% - 18px);background:var(--red);color:#fff;border-radius:50%;width:16px;height:16px;font-size:.58rem;display:flex;align-items:center;justify-content:center;font-weight:900}
+
+/* OVERLAY / MODAL */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;display:flex;align-items:flex-end;opacity:0;pointer-events:none;transition:opacity .25s}
+.overlay.open{opacity:1;pointer-events:all}
+.sheet{background:#fff;border-radius:24px 24px 0 0;width:100%;max-height:88vh;overflow-y:auto;padding:0 0 30px;transform:translateY(60px);transition:transform .28s cubic-bezier(.4,0,.2,1)}
+.overlay.open .sheet{transform:translateY(0)}
+.handle{width:38px;height:4px;background:var(--border);border-radius:4px;margin:12px auto 4px}
+.mhdr{display:flex;align-items:center;justify-content:space-between;padding:10px 18px 12px;border-bottom:1px solid var(--border)}
+.mttl{font-size:1rem;font-weight:900;color:var(--txt)}
+.mclose{background:none;border:none;font-size:1.2rem;cursor:pointer;color:var(--txt3);padding:4px}
+.mbody{padding:14px 16px}
+.mfoot{padding:0 16px;display:flex;gap:10px}
+.abtn{flex:1;padding:12px;border:none;border-radius:12px;font-size:.85rem;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif}
+.bcopy{background:var(--green3);color:var(--green)}
+.bclear{background:#fee;color:var(--red)}
+
+/* CART ITEMS */
+.cart-item{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)}
+.ci-left{display:flex;align-items:center;gap:10px}
+.ci-emoji{font-size:1.5rem}
+.ci-name{font-size:.88rem;font-weight:800;color:var(--txt)}
+.ci-loc{font-size:.72rem;color:var(--txt3);font-weight:600}
+.ci-rm{background:none;border:none;font-size:1.1rem;cursor:pointer;color:var(--txt3)}
+.cart-empty{text-align:center;padding:30px 0;color:var(--txt3);font-size:.9rem;font-weight:700}
+
+/* MAP */
+.hbanner{background:linear-gradient(135deg,var(--green),var(--green2));border-radius:14px;padding:14px;color:#fff;margin-bottom:14px;text-align:center}
+.hbanner h3{font-size:1rem;font-weight:900;margin-bottom:4px}
+.hbanner p{font-size:.78rem;opacity:.85}
+.map-tabs{display:flex;gap:8px;margin-bottom:14px;overflow-x:auto;scrollbar-width:none}
+.mtab{border:2px solid var(--border);background:#fff;border-radius:20px;padding:6px 14px;font-size:.78rem;font-weight:800;color:var(--txt2);cursor:pointer;white-space:nowrap;font-family:'Nunito',sans-serif}
+.mtab.act{background:var(--accent);border-color:var(--accent);color:#fff}
+.map-floor{display:none}
+.map-floor.show{display:block}
+.map-zone{background:var(--green3);border-radius:12px;padding:12px;margin-bottom:10px;border-left:4px solid var(--green)}
+.mz-title{font-size:.82rem;font-weight:900;color:var(--green);margin-bottom:6px}
+.mz-items{font-size:.76rem;color:var(--txt2);font-weight:600;line-height:1.8}
+
+/* TOAST */
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--green);color:#fff;border-radius:25px;padding:10px 22px;font-size:.84rem;font-weight:800;opacity:0;pointer-events:none;transition:all .3s;z-index:300;white-space:nowrap;box-shadow:0 4px 20px rgba(26,107,60,.3)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Floor section header in grid */
+.floor-head{grid-column:1/-1;background:linear-gradient(90deg,var(--green),var(--green2));color:#fff;border-radius:12px;padding:10px 14px;font-size:.88rem;font-weight:900;margin-top:6px}
+.cat-head{grid-column:1/-1;font-size:.78rem;font-weight:800;color:var(--txt3);padding:8px 2px 2px;border-bottom:1px dashed var(--border);letter-spacing:.5px;text-transform:uppercase}
+</style>
+</head>
+<body>
+
+<div class="ann">🛒 Welcome! Find any product in seconds &nbsp;|&nbsp; <span>200+ items</span> across 4 floors</div>
+
+<header class="hdr">
+  <div class="hdr-top">
+    <div class="logo">
+      <div class="logo-icon">🛒</div>
+      <div class="logo-txt"><h1>Store Guide</h1><p>SMART SHOPPING ASSISTANT</p></div>
+    </div>
+    <div class="hdr-btns">
+      <button class="hbtn" id="cartBtn" aria-label="Open shopping list">🛍️ My List <span class="hbtn-badge" id="hbadge">0</span></button>
+      <button class="hbtn" id="mapBtn" aria-label="Open store map">🗺️ Map</button>
+    </div>
+  </div>
+  <div class="srch-wrap">
+    <span class="srch-ico">🔍</span>
+    <label for="si" style="position:absolute;width:1px;height:1px;overflow:hidden">Search products</label>
+    <input type="search" id="si" placeholder="Search 200+ items… try 'chicken', 'milk', 'shoes'" autocomplete="off" autocorrect="off" spellcheck="false"/>
+    <button class="clr" id="clrbtn" aria-label="Clear search">✕</button>
+  </div>
+</header>
+
+<nav class="cat-sec" aria-label="Category filter"><div class="cat-scrl"><div class="cat-track" id="cattrack"></div></div></nav>
+
+<div class="floor-tabs" id="floortabs"></div>
+
+<main class="content">
+  <div class="stats">
+    <div class="scard" aria-hidden="true"><div class="snum" id="statFloors">4</div><div class="slbl">Floors</div></div>
+    <div class="scard" aria-hidden="true"><div class="snum" id="statCats">17</div><div class="slbl">Categories</div></div>
+    <div class="scard" aria-hidden="true"><div class="snum" id="statItems">200+</div><div class="slbl">Products</div></div>
+    <div class="scard" aria-hidden="true"><div class="snum">&lt;5s</div><div class="slbl">Find Time</div></div>
+  </div>
+  <div class="res-hdr">
+    <span class="sec-ttl">🏪 All Products</span>
+    <span class="res-cnt" id="rescnt">Loading…</span>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">
+    <div class="empty-ico">🔍</div>
+    <div class="empty-ttl">No items found</div>
+    <p class="empty-sub">Try a different keyword like <strong>"chicken"</strong>, <strong>"milk"</strong>, or <strong>"shoes"</strong></p>
+  </div>
+</main>
+
+<div class="bnav">
+  <button class="nbtn act" id="navBrowse"><span class="nicon">🏪</span>Browse</button>
+  <button class="nbtn" id="navCart"><span class="nicon">🛍️</span>My List<span class="nbadge" id="nbadge">0</span></button>
+  <button class="nbtn" id="navMap"><span class="nicon">🗺️</span>Store Map</button>
+</div>
+
+<!-- CART MODAL -->
+<div class="overlay" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+  <div class="sheet">
+    <div class="handle"></div>
+    <div class="mhdr"><span class="mttl" id="cartTitle">🛍️ My Shopping List</span><button class="mclose" id="cartClose" aria-label="Close cart">✕</button></div>
+    <div class="mbody" id="cartbody"></div>
+    <div class="mfoot" id="cartfoot" style="display:none;">
+      <button class="abtn bcopy" id="copyBtn">📋 Copy List</button>
+      <button class="abtn bclear" id="clearBtn">🗑️ Clear All</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAP MODAL -->
+<div class="overlay" id="mapModal" role="dialog" aria-modal="true" aria-labelledby="mapTitle">
+  <div class="sheet">
+    <div class="handle"></div>
+    <div class="mhdr"><span class="mttl" id="mapTitle">🗺️ Store Blueprint</span><button class="mclose" id="mapClose" aria-label="Close map">✕</button></div>
+    <div class="mbody">
+      <div class="hbanner">
+        <h3>🏬 4-Floor Store Layout</h3>
+        <p>Tap a floor to see zones & departments</p>
+      </div>
+      <div class="map-tabs" id="maptabs"></div>
+      <div id="mapcontent"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// ═══════════════════════════════════════════
+//  ITEMS DATA — 200 items, 4 floors, 17 cats
+// ═══════════════════════════════════════════
+const ITEMS = [
+  // ── FLOOR 1 – Fresh & Grocery ────────────
+  // Fruits & Vegetables
+  {id:1,  name:"Apple (Red)",       emoji:"🍎", cat:"Fruits & Vegetables", floor:1, aisle:"A1", kw:["apple","fruit","red","fresh"]},
+  {id:2,  name:"Banana",            emoji:"🍌", cat:"Fruits & Vegetables", floor:1, aisle:"A1", kw:["banana","fruit","yellow","fresh"]},
+  {id:3,  name:"Mango",             emoji:"🥭", cat:"Fruits & Vegetables", floor:1, aisle:"A1", kw:["mango","fruit","tropical","fresh"]},
+  {id:4,  name:"Orange",            emoji:"🍊", cat:"Fruits & Vegetables", floor:1, aisle:"A1", kw:["orange","fruit","citrus","fresh"]},
+  {id:5,  name:"Grapes",            emoji:"🍇", cat:"Fruits & Vegetables", floor:1, aisle:"A1", kw:["grapes","fruit","fresh"]},
+  {id:6,  name:"Watermelon",        emoji:"🍉", cat:"Fruits & Vegetables", floor:1, aisle:"A1", kw:["watermelon","fruit","summer","fresh"]},
+  {id:7,  name:"Tomato",            emoji:"🍅", cat:"Fruits & Vegetables", floor:1, aisle:"A2", kw:["tomato","vegetable","fresh","salad"]},
+  {id:8,  name:"Onion",             emoji:"🧅", cat:"Fruits & Vegetables", floor:1, aisle:"A2", kw:["onion","vegetable","cooking","fresh"]},
+  {id:9,  name:"Potato",            emoji:"🥔", cat:"Fruits & Vegetables", floor:1, aisle:"A2", kw:["potato","vegetable","cooking","fresh"]},
+  {id:10, name:"Carrot",            emoji:"🥕", cat:"Fruits & Vegetables", floor:1, aisle:"A2", kw:["carrot","vegetable","fresh","healthy"]},
+  {id:11, name:"Spinach",           emoji:"🥬", cat:"Fruits & Vegetables", floor:1, aisle:"A2", kw:["spinach","leafy","green","vegetable","healthy"]},
+  {id:12, name:"Broccoli",          emoji:"🥦", cat:"Fruits & Vegetables", floor:1, aisle:"A2", kw:["broccoli","vegetable","green","healthy"]},
+  {id:13, name:"Garlic",            emoji:"🧄", cat:"Fruits & Vegetables", floor:1, aisle:"A2", kw:["garlic","spice","cooking","fresh"]},
+  // Dairy & Eggs
+  {id:14, name:"Full Cream Milk",   emoji:"🥛", cat:"Dairy & Eggs",        floor:1, aisle:"B1", kw:["milk","dairy","full cream","fresh"]},
+  {id:15, name:"Toned Milk",        emoji:"🥛", cat:"Dairy & Eggs",        floor:1, aisle:"B1", kw:["milk","toned","dairy","fresh"]},
+  {id:16, name:"Curd / Yogurt",     emoji:"🫙", cat:"Dairy & Eggs",        floor:1, aisle:"B1", kw:["curd","yogurt","dairy","fresh","dahi"]},
+  {id:17, name:"Paneer",            emoji:"🧀", cat:"Dairy & Eggs",        floor:1, aisle:"B1", kw:["paneer","cheese","dairy","fresh","cottage"]},
+  {id:18, name:"Butter",            emoji:"🧈", cat:"Dairy & Eggs",        floor:1, aisle:"B1", kw:["butter","dairy","amul","fresh"]},
+  {id:19, name:"Eggs (Tray)",       emoji:"🥚", cat:"Dairy & Eggs",        floor:1, aisle:"B1", kw:["eggs","protein","dairy","tray","dozen"]},
+  {id:20, name:"Cheese Slices",     emoji:"🧀", cat:"Dairy & Eggs",        floor:1, aisle:"B1", kw:["cheese","slices","dairy","processed"]},
+  {id:21, name:"Fresh Cream",       emoji:"🍦", cat:"Dairy & Eggs",        floor:1, aisle:"B1", kw:["cream","dairy","cooking","fresh","whipping"]},
+  // Meat & Seafood
+  {id:22, name:"Chicken Breast",    emoji:"🍗", cat:"Meat & Seafood",      floor:1, aisle:"C1", kw:["chicken","breast","meat","protein","fresh"]},
+  {id:23, name:"Chicken Legs",      emoji:"🍗", cat:"Meat & Seafood",      floor:1, aisle:"C1", kw:["chicken","legs","drumstick","meat","fresh"]},
+  {id:24, name:"Mutton",            emoji:"🥩", cat:"Meat & Seafood",      floor:1, aisle:"C1", kw:["mutton","lamb","meat","fresh","protein"]},
+  {id:25, name:"Fish (Rohu)",       emoji:"🐟", cat:"Meat & Seafood",      floor:1, aisle:"C1", kw:["fish","rohu","seafood","fresh","protein"]},
+  {id:26, name:"Prawns",            emoji:"🦐", cat:"Meat & Seafood",      floor:1, aisle:"C1", kw:["prawns","shrimp","seafood","fresh"]},
+  {id:27, name:"Salmon Fillet",     emoji:"🐠", cat:"Meat & Seafood",      floor:1, aisle:"C1", kw:["salmon","fish","fillet","seafood","fresh"]},
+  // Bakery
+  {id:28, name:"White Bread",       emoji:"🍞", cat:"Bakery",              floor:1, aisle:"D1", kw:["bread","white","bakery","sandwich"]},
+  {id:29, name:"Brown Bread",       emoji:"🍞", cat:"Bakery",              floor:1, aisle:"D1", kw:["bread","brown","whole wheat","bakery","healthy"]},
+  {id:30, name:"Pav / Dinner Rolls",emoji:"🥖", cat:"Bakery",              floor:1, aisle:"D1", kw:["pav","rolls","dinner","bakery","bread"]},
+  {id:31, name:"Croissant",         emoji:"🥐", cat:"Bakery",              floor:1, aisle:"D1", kw:["croissant","bakery","pastry","breakfast"]},
+  {id:32, name:"Cake (Chocolate)",  emoji:"🎂", cat:"Bakery",              floor:1, aisle:"D2", kw:["cake","chocolate","bakery","dessert","birthday"]},
+  {id:33, name:"Muffins",           emoji:"🧁", cat:"Bakery",              floor:1, aisle:"D2", kw:["muffin","cupcake","bakery","snack","dessert"]},
+  {id:34, name:"Cookies",           emoji:"🍪", cat:"Bakery",              floor:1, aisle:"D2", kw:["cookies","biscuit","bakery","snack","sweet"]},
+
+  // ── FLOOR 2 – Packaged & Beverages ───────
+  // Staples & Grains
+  {id:35, name:"Basmati Rice (5kg)",emoji:"🍚", cat:"Staples & Grains",    floor:2, aisle:"E1", kw:["rice","basmati","staple","grain","cooking"]},
+  {id:36, name:"Sona Masoori Rice", emoji:"🍚", cat:"Staples & Grains",    floor:2, aisle:"E1", kw:["rice","sona masoori","staple","grain"]},
+  {id:37, name:"Wheat Flour (Atta)",emoji:"🌾", cat:"Staples & Grains",    floor:2, aisle:"E1", kw:["atta","wheat","flour","staple","roti","chapati"]},
+  {id:38, name:"Maida",             emoji:"🌾", cat:"Staples & Grains",    floor:2, aisle:"E1", kw:["maida","flour","staple","baking"]},
+  {id:39, name:"Toor Dal",          emoji:"🫘", cat:"Staples & Grains",    floor:2, aisle:"E1", kw:["dal","toor","lentil","protein","staple"]},
+  {id:40, name:"Chana Dal",         emoji:"🫘", cat:"Staples & Grains",    floor:2, aisle:"E1", kw:["dal","chana","lentil","protein","staple"]},
+  {id:41, name:"Moong Dal",         emoji:"🫘", cat:"Staples & Grains",    floor:2, aisle:"E1", kw:["dal","moong","lentil","green","staple"]},
+  {id:42, name:"Rajma (Red Kidney)",emoji:"🫘", cat:"Staples & Grains",    floor:2, aisle:"E2", kw:["rajma","kidney beans","protein","staple"]},
+  {id:43, name:"Chickpeas (Kabuli)",emoji:"🫘", cat:"Staples & Grains",    floor:2, aisle:"E2", kw:["chickpeas","chhole","chole","protein","staple"]},
+  {id:44, name:"Poha (Flattened)",  emoji:"🍽️", cat:"Staples & Grains",   floor:2, aisle:"E2", kw:["poha","flattened rice","breakfast","staple"]},
+  {id:45, name:"Semolina (Rava)",   emoji:"🌾", cat:"Staples & Grains",    floor:2, aisle:"E2", kw:["rava","semolina","suji","breakfast","staple"]},
+  // Oils & Condiments
+  {id:46, name:"Sunflower Oil (1L)",emoji:"🫙", cat:"Oils & Condiments",   floor:2, aisle:"F1", kw:["oil","sunflower","cooking","1 litre"]},
+  {id:47, name:"Coconut Oil",       emoji:"🥥", cat:"Oils & Condiments",   floor:2, aisle:"F1", kw:["oil","coconut","cooking","hair"]},
+  {id:48, name:"Mustard Oil",       emoji:"🫙", cat:"Oils & Condiments",   floor:2, aisle:"F1", kw:["oil","mustard","cooking","sarson"]},
+  {id:49, name:"Olive Oil",         emoji:"🫒", cat:"Oils & Condiments",   floor:2, aisle:"F1", kw:["oil","olive","healthy","cooking","salad"]},
+  {id:50, name:"Tomato Ketchup",    emoji:"🍅", cat:"Oils & Condiments",   floor:2, aisle:"F1", kw:["ketchup","tomato","sauce","condiment"]},
+  {id:51, name:"Soy Sauce",         emoji:"🫙", cat:"Oils & Condiments",   floor:2, aisle:"F1", kw:["soy sauce","chinese","condiment","cooking"]},
+  {id:52, name:"Vinegar",           emoji:"🍶", cat:"Oils & Condiments",   floor:2, aisle:"F1", kw:["vinegar","condiment","cooking","pickling"]},
+  {id:53, name:"Mayonnaise",        emoji:"🫙", cat:"Oils & Condiments",   floor:2, aisle:"F1", kw:["mayonnaise","mayo","sauce","spread","condiment"]},
+  // Spices
+  {id:54, name:"Red Chilli Powder", emoji:"🌶️", cat:"Spices & Masala",    floor:2, aisle:"G1", kw:["chilli","red","spice","masala","powder"]},
+  {id:55, name:"Turmeric Powder",   emoji:"🟡", cat:"Spices & Masala",     floor:2, aisle:"G1", kw:["turmeric","haldi","spice","masala","yellow"]},
+  {id:56, name:"Coriander Powder",  emoji:"🌿", cat:"Spices & Masala",     floor:2, aisle:"G1", kw:["coriander","dhania","spice","masala"]},
+  {id:57, name:"Cumin Seeds",       emoji:"🌰", cat:"Spices & Masala",     floor:2, aisle:"G1", kw:["cumin","jeera","seeds","spice","tempering"]},
+  {id:58, name:"Garam Masala",      emoji:"✨", cat:"Spices & Masala",     floor:2, aisle:"G1", kw:["garam masala","spice","blend","cooking"]},
+  {id:59, name:"Biryani Masala",    emoji:"🍛", cat:"Spices & Masala",     floor:2, aisle:"G1", kw:["biryani","masala","spice","blend"]},
+  {id:60, name:"Cardamom",          emoji:"🌿", cat:"Spices & Masala",     floor:2, aisle:"G1", kw:["cardamom","elaichi","spice","sweet","tea"]},
+  {id:61, name:"Black Pepper",      emoji:"⚫", cat:"Spices & Masala",     floor:2, aisle:"G1", kw:["pepper","black","kali mirch","spice"]},
+  // Beverages
+  {id:62, name:"Tata Tea Gold",     emoji:"🍵", cat:"Beverages",           floor:2, aisle:"H1", kw:["tea","tata","beverage","chai","morning"]},
+  {id:63, name:"Nescafé Coffee",    emoji:"☕", cat:"Beverages",           floor:2, aisle:"H1", kw:["coffee","nescafe","instant","beverage","morning"]},
+  {id:64, name:"Filter Coffee",     emoji:"☕", cat:"Beverages",           floor:2, aisle:"H1", kw:["coffee","filter","south indian","beverage"]},
+  {id:65, name:"Coca-Cola (2L)",    emoji:"🥤", cat:"Beverages",           floor:2, aisle:"H1", kw:["cola","coke","soft drink","beverage","cold"]},
+  {id:66, name:"Pepsi (2L)",        emoji:"🥤", cat:"Beverages",           floor:2, aisle:"H1", kw:["pepsi","soft drink","beverage","cold"]},
+  {id:67, name:"Sprite (2L)",       emoji:"🥤", cat:"Beverages",           floor:2, aisle:"H1", kw:["sprite","lemon","soft drink","beverage","cold"]},
+  {id:68, name:"Orange Juice",      emoji:"🍊", cat:"Beverages",           floor:2, aisle:"H2", kw:["juice","orange","fruit","beverage","healthy"]},
+  {id:69, name:"Mixed Fruit Juice", emoji:"🧃", cat:"Beverages",           floor:2, aisle:"H2", kw:["juice","fruit","mixed","beverage","healthy"]},
+  {id:70, name:"Mineral Water (1L)",emoji:"💧", cat:"Beverages",           floor:2, aisle:"H2", kw:["water","mineral","bottle","beverage","drinking"]},
+  {id:71, name:"Coconut Water",     emoji:"🥥", cat:"Beverages",           floor:2, aisle:"H2", kw:["coconut water","beverage","healthy","natural"]},
+  // Snacks
+  {id:72, name:"Lay's Chips",       emoji:"🥔", cat:"Snacks & Namkeen",    floor:2, aisle:"I1", kw:["chips","lays","snack","potato","crispy"]},
+  {id:73, name:"Kurkure",           emoji:"🌽", cat:"Snacks & Namkeen",    floor:2, aisle:"I1", kw:["kurkure","snack","namkeen","spicy","masala"]},
+  {id:74, name:"Biscuits (Parle-G)",emoji:"🍪", cat:"Snacks & Namkeen",    floor:2, aisle:"I1", kw:["parle","biscuit","snack","glucose","sweet"]},
+  {id:75, name:"Marie Biscuits",    emoji:"🍪", cat:"Snacks & Namkeen",    floor:2, aisle:"I1", kw:["marie","biscuit","snack","tea","light"]},
+  {id:76, name:"Popcorn (Ready)",   emoji:"🍿", cat:"Snacks & Namkeen",    floor:2, aisle:"I1", kw:["popcorn","snack","movie","ready","salted"]},
+  {id:77, name:"Roasted Peanuts",   emoji:"🥜", cat:"Snacks & Namkeen",    floor:2, aisle:"I1", kw:["peanuts","groundnut","snack","roasted","namkeen"]},
+  {id:78, name:"Mixture Namkeen",   emoji:"🥜", cat:"Snacks & Namkeen",    floor:2, aisle:"I1", kw:["mixture","namkeen","snack","spicy","traditional"]},
+  {id:79, name:"Dark Chocolate",    emoji:"🍫", cat:"Snacks & Namkeen",    floor:2, aisle:"I2", kw:["chocolate","dark","snack","sweet","dessert"]},
+  {id:80, name:"Cadbury Dairy Milk",emoji:"🍫", cat:"Snacks & Namkeen",    floor:2, aisle:"I2", kw:["chocolate","cadbury","dairy milk","sweet","snack"]},
+  {id:81, name:"Instant Noodles",   emoji:"🍜", cat:"Snacks & Namkeen",    floor:2, aisle:"I2", kw:["noodles","maggi","instant","snack","quick"]},
+
+  // ── FLOOR 3 – Home, Health & Beauty ──────
+  // Personal Care
+  {id:82, name:"Dove Soap",         emoji:"🧼", cat:"Personal Care",       floor:3, aisle:"J1", kw:["soap","dove","bath","personal care","moisturizing"]},
+  {id:83, name:"Dettol Soap",       emoji:"🧼", cat:"Personal Care",       floor:3, aisle:"J1", kw:["soap","dettol","antibacterial","personal care","germ"]},
+  {id:84, name:"Shampoo (Clinic+)", emoji:"🧴", cat:"Personal Care",       floor:3, aisle:"J1", kw:["shampoo","clinic plus","hair","personal care","wash"]},
+  {id:85, name:"Head & Shoulders",  emoji:"🧴", cat:"Personal Care",       floor:3, aisle:"J1", kw:["shampoo","head shoulders","dandruff","hair","personal care"]},
+  {id:86, name:"Conditioner",       emoji:"🧴", cat:"Personal Care",       floor:3, aisle:"J1", kw:["conditioner","hair","personal care","soft","smooth"]},
+  {id:87, name:"Toothpaste (Colgate)",emoji:"🦷",cat:"Personal Care",      floor:3, aisle:"J1", kw:["toothpaste","colgate","dental","personal care","fresh"]},
+  {id:88, name:"Toothbrush",        emoji:"🪥", cat:"Personal Care",       floor:3, aisle:"J1", kw:["toothbrush","dental","oral","personal care"]},
+  {id:89, name:"Deodorant (Axe)",   emoji:"💨", cat:"Personal Care",       floor:3, aisle:"J2", kw:["deodorant","axe","deo","personal care","spray","fragrance"]},
+  {id:90, name:"Roll-On Deodorant", emoji:"💨", cat:"Personal Care",       floor:3, aisle:"J2", kw:["deodorant","roll on","personal care","fragrance"]},
+  {id:91, name:"Face Wash",         emoji:"🧴", cat:"Personal Care",       floor:3, aisle:"J2", kw:["face wash","cleanser","skin","personal care","pimple"]},
+  {id:92, name:"Moisturizer (Nivea)",emoji:"🧴",cat:"Personal Care",       floor:3, aisle:"J2", kw:["moisturizer","nivea","skin","lotion","personal care"]},
+  {id:93, name:"Sunscreen SPF 50",  emoji:"🌞", cat:"Personal Care",       floor:3, aisle:"J2", kw:["sunscreen","spf","sun protection","skin","personal care"]},
+  {id:94, name:"Talcum Powder",     emoji:"✨", cat:"Personal Care",       floor:3, aisle:"J2", kw:["talcum","powder","personal care","freshness","body"]},
+  {id:95, name:"Sanitary Pads",     emoji:"🩸", cat:"Personal Care",       floor:3, aisle:"J3", kw:["sanitary","pads","whisper","feminine","personal care"]},
+  {id:96, name:"Shaving Cream",     emoji:"🪒", cat:"Personal Care",       floor:3, aisle:"J3", kw:["shaving","cream","gillette","men","personal care"]},
+  {id:97, name:"Razors",            emoji:"🪒", cat:"Personal Care",       floor:3, aisle:"J3", kw:["razor","shaving","gillette","men","personal care"]},
+  // Health & Pharmacy
+  {id:98, name:"Paracetamol",       emoji:"💊", cat:"Health & Pharmacy",   floor:3, aisle:"K1", kw:["paracetamol","fever","medicine","pain","health"]},
+  {id:99, name:"Antacid (ENO)",     emoji:"💊", cat:"Health & Pharmacy",   floor:3, aisle:"K1", kw:["eno","antacid","acidity","medicine","health","stomach"]},
+  {id:100,name:"Cough Syrup",       emoji:"🩺", cat:"Health & Pharmacy",   floor:3, aisle:"K1", kw:["cough","syrup","medicine","cold","health"]},
+  {id:101,name:"Band-Aid",          emoji:"🩹", cat:"Health & Pharmacy",   floor:3, aisle:"K1", kw:["bandaid","plaster","wound","first aid","health"]},
+  {id:102,name:"Hand Sanitizer",    emoji:"🧴", cat:"Health & Pharmacy",   floor:3, aisle:"K1", kw:["sanitizer","hand","alcohol","health","hygiene","germ"]},
+  {id:103,name:"Vitamin C Tablets", emoji:"🍊", cat:"Health & Pharmacy",   floor:3, aisle:"K1", kw:["vitamin c","supplement","health","immunity","tablet"]},
+  {id:104,name:"Glucometer Strip",  emoji:"🩸", cat:"Health & Pharmacy",   floor:3, aisle:"K2", kw:["glucometer","diabetes","sugar test","health","strip"]},
+  {id:105,name:"Thermometer",       emoji:"🌡️", cat:"Health & Pharmacy",  floor:3, aisle:"K2", kw:["thermometer","fever","temperature","health","digital"]},
+  {id:106,name:"BP Monitor",        emoji:"💗", cat:"Health & Pharmacy",   floor:3, aisle:"K2", kw:["bp","blood pressure","monitor","health","digital"]},
+  // Household Cleaning
+  {id:107,name:"Surf Excel (1kg)",  emoji:"🫧", cat:"Household & Cleaning",floor:3, aisle:"L1", kw:["surf excel","detergent","washing","clothes","cleaning"]},
+  {id:108,name:"Ariel Detergent",   emoji:"🫧", cat:"Household & Cleaning",floor:3, aisle:"L1", kw:["ariel","detergent","washing","clothes","cleaning"]},
+  {id:109,name:"Vim Bar / Liquid",  emoji:"🫧", cat:"Household & Cleaning",floor:3, aisle:"L1", kw:["vim","utensil","dish wash","cleaning","kitchen"]},
+  {id:110,name:"Colin Glass Cleaner",emoji:"🪟",cat:"Household & Cleaning",floor:3, aisle:"L1", kw:["colin","glass","cleaner","spray","household"]},
+  {id:111,name:"Harpic Toilet Cleaner",emoji:"🚽",cat:"Household & Cleaning",floor:3,aisle:"L1",kw:["harpic","toilet","cleaner","bathroom","household"]},
+  {id:112,name:"Phenyl",            emoji:"🧹", cat:"Household & Cleaning",floor:3, aisle:"L1", kw:["phenyl","floor","cleaner","household","mopping"]},
+  {id:113,name:"Broom / Jhadu",     emoji:"🧹", cat:"Household & Cleaning",floor:3, aisle:"L2", kw:["broom","jhadu","sweep","cleaning","household"]},
+  {id:114,name:"Mop Set",           emoji:"🪣", cat:"Household & Cleaning",floor:3, aisle:"L2", kw:["mop","floor","cleaning","household","bucket"]},
+  {id:115,name:"Garbage Bags",      emoji:"🗑️", cat:"Household & Cleaning",floor:3, aisle:"L2", kw:["garbage","bag","dustbin","household","waste"]},
+  {id:116,name:"Tissue Box",        emoji:"🤧", cat:"Household & Cleaning",floor:3, aisle:"L2", kw:["tissue","kleenex","paper","household","nose"]},
+  {id:117,name:"Toilet Paper",      emoji:"🧻", cat:"Household & Cleaning",floor:3, aisle:"L2", kw:["toilet paper","bathroom","tissue","household"]},
+  {id:118,name:"Mosquito Repellent",emoji:"🦟", cat:"Household & Cleaning",floor:3, aisle:"L2", kw:["mosquito","repellent","good knight","hit","household","insect"]},
+  // Baby & Kids
+  {id:119,name:"Baby Diapers (L)",  emoji:"👶", cat:"Baby & Kids",         floor:3, aisle:"M1", kw:["diaper","pampers","baby","infant","kids"]},
+  {id:120,name:"Baby Wipes",        emoji:"🧻", cat:"Baby & Kids",         floor:3, aisle:"M1", kw:["wipes","baby","infant","hygiene","kids","soft"]},
+  {id:121,name:"Baby Powder",       emoji:"👶", cat:"Baby & Kids",         floor:3, aisle:"M1", kw:["powder","baby","johnson","kids","rash"]},
+  {id:122,name:"Baby Shampoo",      emoji:"🧴", cat:"Baby & Kids",         floor:3, aisle:"M1", kw:["shampoo","baby","johnson","kids","gentle","hair"]},
+  {id:123,name:"Baby Food (Cerelac)",emoji:"🍼",cat:"Baby & Kids",         floor:3, aisle:"M1", kw:["cerelac","baby food","infant","nestle","kids","nutrition"]},
+  {id:124,name:"Kids Toys (Puzzle)",emoji:"🧩", cat:"Baby & Kids",         floor:3, aisle:"M2", kw:["toy","puzzle","kids","play","brain","education"]},
+  {id:125,name:"Colouring Books",   emoji:"🖍️", cat:"Baby & Kids",        floor:3, aisle:"M2", kw:["colouring","book","kids","art","drawing","education"]},
+
+  // ── FLOOR 4 – Fashion, Electronics & More ─
+  // Men's Clothing
+  {id:126,name:"Men's T-Shirt",     emoji:"👕", cat:"Men's Fashion",       floor:4, aisle:"N1", kw:["tshirt","men","clothing","casual","cotton","fashion"]},
+  {id:127,name:"Men's Jeans",       emoji:"👖", cat:"Men's Fashion",       floor:4, aisle:"N1", kw:["jeans","men","denim","clothing","casual","fashion"]},
+  {id:128,name:"Men's Formal Shirt",emoji:"👔", cat:"Men's Fashion",       floor:4, aisle:"N1", kw:["shirt","formal","men","office","clothing","fashion"]},
+  {id:129,name:"Men's Shorts",      emoji:"🩳", cat:"Men's Fashion",       floor:4, aisle:"N1", kw:["shorts","men","clothing","casual","summer","fashion"]},
+  {id:130,name:"Men's Innerwear",   emoji:"🩲", cat:"Men's Fashion",       floor:4, aisle:"N1", kw:["innerwear","underwear","men","clothing","fashion"]},
+  {id:131,name:"Men's Sports Shoes",emoji:"👟", cat:"Men's Fashion",       floor:4, aisle:"N2", kw:["shoes","sports","men","footwear","running","fashion"]},
+  {id:132,name:"Men's Formal Shoes",emoji:"👞", cat:"Men's Fashion",       floor:4, aisle:"N2", kw:["shoes","formal","men","footwear","office","fashion"]},
+  {id:133,name:"Men's Sandals",     emoji:"👡", cat:"Men's Fashion",       floor:4, aisle:"N2", kw:["sandals","men","footwear","casual","summer","fashion"]},
+  {id:134,name:"Men's Belt",        emoji:"👜", cat:"Men's Fashion",       floor:4, aisle:"N2", kw:["belt","men","leather","accessories","fashion"]},
+  {id:135,name:"Men's Wallet",      emoji:"👛", cat:"Men's Fashion",       floor:4, aisle:"N2", kw:["wallet","men","leather","accessories","fashion"]},
+  // Women's Clothing
+  {id:136,name:"Women's Kurti",     emoji:"👗", cat:"Women's Fashion",     floor:4, aisle:"O1", kw:["kurti","women","ethnic","clothing","casual","fashion"]},
+  {id:137,name:"Women's Saree",     emoji:"🥻", cat:"Women's Fashion",     floor:4, aisle:"O1", kw:["saree","women","ethnic","traditional","clothing","fashion"]},
+  {id:138,name:"Women's Leggings",  emoji:"👖", cat:"Women's Fashion",     floor:4, aisle:"O1", kw:["leggings","women","clothing","casual","cotton","fashion"]},
+  {id:139,name:"Women's T-Shirt",   emoji:"👕", cat:"Women's Fashion",     floor:4, aisle:"O1", kw:["tshirt","women","clothing","casual","cotton","fashion"]},
+  {id:140,name:"Women's Dupatta",   emoji:"🧣", cat:"Women's Fashion",     floor:4, aisle:"O1", kw:["dupatta","scarf","women","ethnic","clothing","fashion"]},
+  {id:141,name:"Women's Heels",     emoji:"👠", cat:"Women's Fashion",     floor:4, aisle:"O2", kw:["heels","shoes","women","footwear","formal","fashion"]},
+  {id:142,name:"Women's Flats",     emoji:"🥿", cat:"Women's Fashion",     floor:4, aisle:"O2", kw:["flats","shoes","women","footwear","casual","fashion"]},
+  {id:143,name:"Women's Handbag",   emoji:"👜", cat:"Women's Fashion",     floor:4, aisle:"O2", kw:["handbag","purse","women","accessories","fashion"]},
+  {id:144,name:"Women's Earrings",  emoji:"💍", cat:"Women's Fashion",     floor:4, aisle:"O2", kw:["earrings","jewellery","women","accessories","fashion"]},
+  {id:145,name:"Women's Bangles",   emoji:"📿", cat:"Women's Fashion",     floor:4, aisle:"O2", kw:["bangles","jewellery","women","accessories","ethnic","fashion"]},
+  // Electronics
+  {id:146,name:"USB Charging Cable",emoji:"🔌", cat:"Electronics",         floor:4, aisle:"P1", kw:["cable","usb","charging","type c","electronics","mobile"]},
+  {id:147,name:"Power Bank (10000mAh)",emoji:"🔋",cat:"Electronics",       floor:4, aisle:"P1", kw:["power bank","battery","charging","electronics","portable"]},
+  {id:148,name:"Earphones (Wired)", emoji:"🎧", cat:"Electronics",         floor:4, aisle:"P1", kw:["earphones","wired","audio","music","electronics"]},
+  {id:149,name:"Bluetooth Earbuds", emoji:"🎧", cat:"Electronics",         floor:4, aisle:"P1", kw:["earbuds","bluetooth","wireless","audio","electronics","tws"]},
+  {id:150,name:"Mobile Back Cover", emoji:"📱", cat:"Electronics",         floor:4, aisle:"P1", kw:["cover","case","mobile","phone","protection","electronics"]},
+  {id:151,name:"Screen Protector",  emoji:"📱", cat:"Electronics",         floor:4, aisle:"P1", kw:["screen guard","protector","mobile","phone","glass","electronics"]},
+  {id:152,name:"Pendrive (32GB)",   emoji:"💾", cat:"Electronics",         floor:4, aisle:"P1", kw:["pendrive","usb","flash drive","storage","electronics","32gb"]},
+  {id:153,name:"Memory Card (64GB)",emoji:"💳", cat:"Electronics",         floor:4, aisle:"P1", kw:["memory card","sd card","storage","electronics","64gb","camera"]},
+  {id:154,name:"LED Bulb (9W)",     emoji:"💡", cat:"Electronics",         floor:4, aisle:"P2", kw:["bulb","led","light","9 watt","electronics","energy saving"]},
+  {id:155,name:"Extension Board",   emoji:"🔌", cat:"Electronics",         floor:4, aisle:"P2", kw:["extension","board","socket","power strip","electronics"]},
+  {id:156,name:"Smart Watch",       emoji:"⌚", cat:"Electronics",         floor:4, aisle:"P2", kw:["smartwatch","watch","fitness","electronics","wearable","band"]},
+  {id:157,name:"Wireless Mouse",    emoji:"🖱️", cat:"Electronics",        floor:4, aisle:"P2", kw:["mouse","wireless","computer","electronics","laptop","office"]},
+  {id:158,name:"Keyboard (USB)",    emoji:"⌨️", cat:"Electronics",        floor:4, aisle:"P2", kw:["keyboard","usb","computer","electronics","laptop","office"]},
+  // Stationery
+  {id:159,name:"Ball Pen (Blue)",   emoji:"🖊️", cat:"Stationery",        floor:4, aisle:"Q1", kw:["pen","ball pen","blue","stationery","writing","office"]},
+  {id:160,name:"Pencils (Box)",     emoji:"✏️", cat:"Stationery",         floor:4, aisle:"Q1", kw:["pencil","box","stationery","writing","school"]},
+  {id:161,name:"A4 Paper (Ream)",   emoji:"📄", cat:"Stationery",         floor:4, aisle:"Q1", kw:["paper","a4","ream","stationery","printing","office"]},
+  {id:162,name:"Notebook (200pg)", emoji:"📓", cat:"Stationery",          floor:4, aisle:"Q1", kw:["notebook","200 page","stationery","school","writing"]},
+  {id:163,name:"Highlighter Set",   emoji:"🖍️", cat:"Stationery",        floor:4, aisle:"Q1", kw:["highlighter","marker","stationery","colour","school","office"]},
+  {id:164,name:"Stapler",           emoji:"📎", cat:"Stationery",         floor:4, aisle:"Q1", kw:["stapler","staple","office","stationery"]},
+  {id:165,name:"Scissors",          emoji:"✂️", cat:"Stationery",         floor:4, aisle:"Q1", kw:["scissors","cut","stationery","craft","office"]},
+  {id:166,name:"Calculator",        emoji:"🖩",  cat:"Stationery",         floor:4, aisle:"Q1", kw:["calculator","math","stationery","office","school"]},
+  // Kitchenware
+  {id:167,name:"Pressure Cooker",   emoji:"🫕", cat:"Kitchenware",         floor:4, aisle:"R1", kw:["pressure cooker","kitchen","cooking","steel","hawkins"]},
+  {id:168,name:"Non-Stick Tawa",    emoji:"🍳", cat:"Kitchenware",         floor:4, aisle:"R1", kw:["tawa","non stick","kitchen","cooking","dosa","roti"]},
+  {id:169,name:"Frying Pan",        emoji:"🍳", cat:"Kitchenware",         floor:4, aisle:"R1", kw:["pan","frying","non stick","kitchen","cooking"]},
+  {id:170,name:"Kadai (Wok)",       emoji:"🥘", cat:"Kitchenware",         floor:4, aisle:"R1", kw:["kadai","wok","kitchen","cooking","steel","iron"]},
+  {id:171,name:"Steel Plates Set",  emoji:"🍽️", cat:"Kitchenware",        floor:4, aisle:"R1", kw:["plate","steel","set","kitchen","dining","thali"]},
+  {id:172,name:"Mixing Bowls Set",  emoji:"🥣", cat:"Kitchenware",         floor:4, aisle:"R2", kw:["bowl","mixing","set","kitchen","cooking","steel"]},
+  {id:173,name:"Knife Set",         emoji:"🔪", cat:"Kitchenware",         floor:4, aisle:"R2", kw:["knife","set","kitchen","chopping","cooking","steel"]},
+  {id:174,name:"Chopping Board",    emoji:"🪓", cat:"Kitchenware",         floor:4, aisle:"R2", kw:["chopping board","cutting","kitchen","wooden","plastic"]},
+  {id:175,name:"Water Bottle (1L)", emoji:"🍶", cat:"Kitchenware",         floor:4, aisle:"R2", kw:["water bottle","bottle","1 litre","kitchen","school","office"]},
+  {id:176,name:"Casserole",         emoji:"🍲", cat:"Kitchenware",         floor:4, aisle:"R2", kw:["casserole","hot pot","kitchen","insulated","steel"]},
+  // Frozen & Instant Foods (bonus to reach 200)
+  {id:177,name:"Frozen Peas",       emoji:"🫛", cat:"Staples & Grains",    floor:2, aisle:"E3", kw:["frozen","peas","vegetable","quick","cooking"]},
+  {id:178,name:"Frozen Corn",       emoji:"🌽", cat:"Staples & Grains",    floor:2, aisle:"E3", kw:["frozen","corn","maize","vegetable","quick"]},
+  {id:179,name:"Pasta (Penne)",     emoji:"🍝", cat:"Staples & Grains",    floor:2, aisle:"E3", kw:["pasta","penne","italian","staple","cooking"]},
+  {id:180,name:"Spaghetti",         emoji:"🍝", cat:"Staples & Grains",    floor:2, aisle:"E3", kw:["spaghetti","pasta","italian","staple","cooking"]},
+  {id:181,name:"Oats (Quaker)",     emoji:"🥣", cat:"Staples & Grains",    floor:2, aisle:"E3", kw:["oats","quaker","breakfast","healthy","fibre"]},
+  {id:182,name:"Cornflakes",        emoji:"🥣", cat:"Staples & Grains",    floor:2, aisle:"E3", kw:["cornflakes","cereal","breakfast","kellogg","crispy"]},
+  {id:183,name:"Honey (500g)",      emoji:"🍯", cat:"Oils & Condiments",   floor:2, aisle:"F2", kw:["honey","natural","sweet","dabur","condiment","health"]},
+  {id:184,name:"Jam (Mixed Fruit)", emoji:"🍓", cat:"Oils & Condiments",   floor:2, aisle:"F2", kw:["jam","mixed fruit","spread","bread","sweet","condiment"]},
+  {id:185,name:"Peanut Butter",     emoji:"🥜", cat:"Oils & Condiments",   floor:2, aisle:"F2", kw:["peanut butter","spread","protein","bread","condiment","healthy"]},
+  {id:186,name:"Ghee (1L)",         emoji:"🫙", cat:"Oils & Condiments",   floor:2, aisle:"F2", kw:["ghee","clarified butter","amul","cooking","condiment","desi"]},
+  {id:187,name:"Pickle (Mango)",    emoji:"🥭", cat:"Oils & Condiments",   floor:2, aisle:"F2", kw:["pickle","aam","mango","achaar","condiment","spicy"]},
+  {id:188,name:"Green Tea",         emoji:"🍵", cat:"Beverages",           floor:2, aisle:"H3", kw:["green tea","health","beverage","antioxidant","organic"]},
+  {id:189,name:"Herbal Tea",        emoji:"🌿", cat:"Beverages",           floor:2, aisle:"H3", kw:["herbal tea","tulsi","ginger","beverage","health","organic"]},
+  {id:190,name:"Energy Drink (Red Bull)",emoji:"⚡",cat:"Beverages",       floor:2, aisle:"H3", kw:["energy drink","red bull","caffeine","beverage","boost"]},
+  {id:191,name:"Protein Powder",    emoji:"💪", cat:"Health & Pharmacy",   floor:3, aisle:"K3", kw:["protein","whey","powder","health","gym","supplement","fitness"]},
+  {id:192,name:"Multivitamin Tablet",emoji:"💊",cat:"Health & Pharmacy",   floor:3, aisle:"K3", kw:["multivitamin","supplement","health","tablet","nutrition"]},
+  {id:193,name:"Hair Oil (Coconut)",emoji:"💆", cat:"Personal Care",       floor:3, aisle:"J4", kw:["hair oil","coconut","parachute","personal care","scalp","hair"]},
+  {id:194,name:"Lip Balm",          emoji:"💄", cat:"Personal Care",       floor:3, aisle:"J4", kw:["lip balm","chapstick","personal care","moisturize","lips"]},
+  {id:195,name:"Cotton Pads",       emoji:"🌸", cat:"Personal Care",       floor:3, aisle:"J4", kw:["cotton","pads","personal care","makeup","skin","cleanse"]},
+  {id:196,name:"Nail Cutter",       emoji:"✂️", cat:"Personal Care",       floor:3, aisle:"J4", kw:["nail","cutter","grooming","personal care","manicure"]},
+  {id:197,name:"Kids School Bag",   emoji:"🎒", cat:"Baby & Kids",         floor:3, aisle:"M3", kw:["bag","school","kids","backpack","children","education"]},
+  {id:198,name:"Lunch Box (Kids)",  emoji:"🍱", cat:"Baby & Kids",         floor:3, aisle:"M3", kw:["lunch box","tiffin","kids","school","children","food"]},
+  {id:199,name:"Sports Cricket Bat",emoji:"🏏", cat:"Baby & Kids",         floor:3, aisle:"M3", kw:["cricket","bat","sports","kids","play","outdoor"]},
+  {id:200,name:"Badminton Racket",  emoji:"🏸", cat:"Baby & Kids",         floor:3, aisle:"M3", kw:["badminton","racket","sports","kids","play","outdoor"]},
+];
+
+// ═══════════════════════════════════════════
+//  APP STATE
+// ═══════════════════════════════════════════
+let cart = JSON.parse(localStorage.getItem('sg_cart') || '[]');
+let activeCat = 'All';
+let activeFloor = 0; // 0 = all floors
+let searchQ = '';
+
+// ═══════════════════════════════════════════
+//  DERIVED DATA
+// ═══════════════════════════════════════════
+const CATS = ['All', ...new Set(ITEMS.map(i => i.cat))];
+const FLOORS = [0,1,2,3,4];
+const FLOOR_NAMES = {0:'All Floors',1:'Floor 1 – Fresh & Grocery',2:'Floor 2 – Packaged & Beverages',3:'Floor 3 – Home, Health & Beauty',4:'Floor 4 – Fashion & Electronics'};
+const FLOOR_SHORT = {0:'All',1:'Floor 1',2:'Floor 2',3:'Floor 3',4:'Floor 4'};
+
+// Floor zones for map
+const FLOOR_ZONES = {
+  1:[
+    {zone:'Zone A – Fresh Produce', items:'Fruits, Vegetables (A1, A2)'},
+    {zone:'Zone B – Dairy & Eggs',  items:'Milk, Curd, Paneer, Butter, Eggs (B1)'},
+    {zone:'Zone C – Meat & Seafood',items:'Chicken, Mutton, Fish, Prawns (C1)'},
+    {zone:'Zone D – Bakery',        items:'Bread, Rolls, Cakes, Muffins, Cookies (D1, D2)'},
+  ],
+  2:[
+    {zone:'Zone E – Staples & Grains', items:'Rice, Atta, Dals, Pulses, Oats, Pasta (E1–E3)'},
+    {zone:'Zone F – Oils & Condiments',items:'Cooking Oils, Sauces, Ghee, Honey, Pickle (F1–F2)'},
+    {zone:'Zone G – Spices & Masala',  items:'All Spices, Masala Blends (G1)'},
+    {zone:'Zone H – Beverages',        items:'Tea, Coffee, Cold Drinks, Juices, Water (H1–H3)'},
+    {zone:'Zone I – Snacks & Sweets',  items:'Chips, Biscuits, Chocolates, Namkeen (I1–I2)'},
+  ],
+  3:[
+    {zone:'Zone J – Personal Care',    items:'Soap, Shampoo, Skincare, Dental, Grooming (J1–J4)'},
+    {zone:'Zone K – Health & Pharmacy',items:'Medicines, Supplements, Health Devices (K1–K3)'},
+    {zone:'Zone L – Household Cleaning',items:'Detergents, Floor Cleaners, Brooms, Bags (L1–L2)'},
+    {zone:'Zone M – Baby & Kids',      items:'Diapers, Baby Care, Toys, School Supplies (M1–M3)'},
+  ],
+  4:[
+    {zone:'Zone N – Men\'s Fashion',   items:'T-Shirts, Jeans, Shirts, Shoes, Accessories (N1–N2)'},
+    {zone:'Zone O – Women\'s Fashion', items:'Kurtis, Sarees, Footwear, Bags, Jewellery (O1–O2)'},
+    {zone:'Zone P – Electronics',      items:'Cables, Earphones, Power Banks, Lights, Gadgets (P1–P2)'},
+    {zone:'Zone Q – Stationery',       items:'Pens, Paper, Notebooks, Calculators, Craft (Q1)'},
+    {zone:'Zone R – Kitchenware',      items:'Cookware, Utensils, Knives, Bottles (R1–R2)'},
+  ]
+};
+
+// ═══════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════
+function init(){
+  buildCategoryTabs();
+  buildFloorTabs();
+  buildMapTabs();
+  render();
+  updateBadges();
+  // update stats dynamically
+  document.getElementById('statItems').textContent = ITEMS.length+'+';
+  document.getElementById('statCats').textContent = CATS.length-1;
+}
+
+// ═══════════════════════════════════════════
+//  BUILD TABS
+// ═══════════════════════════════════════════
+function buildCategoryTabs(){
+  const track = document.getElementById('cattrack');
+  track.innerHTML = CATS.map(c =>
+    `<button class="cat-btn${c===activeCat?' act':''}" data-cat="${c}">${c==='All'?'🏪 All':c}</button>`
+  ).join('');
+  track.addEventListener('click', e=>{
+    const btn = e.target.closest('.cat-btn');
+    if(!btn) return;
+    activeCat = btn.dataset.cat;
+    track.querySelectorAll('.cat-btn').forEach(b=>b.classList.toggle('act', b.dataset.cat===activeCat));
+    render();
+  });
+}
+
+function buildFloorTabs(){
+  const wrap = document.getElementById('floortabs');
+  wrap.innerHTML = FLOORS.map(f =>
+    `<button class="ftab${f===activeFloor?' act':''}" data-floor="${f}">${FLOOR_SHORT[f]}</button>`
+  ).join('');
+  wrap.addEventListener('click', e=>{
+    const btn = e.target.closest('.ftab');
+    if(!btn) return;
+    activeFloor = +btn.dataset.floor;
+    wrap.querySelectorAll('.ftab').forEach(b=>b.classList.toggle('act', +b.dataset.floor===activeFloor));
+    render();
+  });
+}
+
+function buildMapTabs(){
+  const tabs = document.getElementById('maptabs');
+  const content = document.getElementById('mapcontent');
+  tabs.innerHTML = [1,2,3,4].map((f,i) =>
+    `<button class="mtab${i===0?' act':''}" data-mf="${f}">${FLOOR_SHORT[f]}</button>`
+  ).join('');
+  renderMapFloor(1);
+  tabs.addEventListener('click', e=>{
+    const btn = e.target.closest('.mtab');
+    if(!btn) return;
+    tabs.querySelectorAll('.mtab').forEach(b=>b.classList.toggle('act', b===btn));
+    renderMapFloor(+btn.dataset.mf);
+  });
+}
+
+function renderMapFloor(f){
+  const content = document.getElementById('mapcontent');
+  const zones = FLOOR_ZONES[f] || [];
+  content.innerHTML = `<div style="font-size:.82rem;font-weight:800;color:var(--txt2);margin-bottom:10px">${FLOOR_NAMES[f]}</div>` +
+    zones.map(z=>`
+      <div class="map-zone">
+        <div class="mz-title">📍 ${z.zone}</div>
+        <div class="mz-items">${z.items}</div>
+      </div>
+    `).join('');
+}
+
+// ═══════════════════════════════════════════
+//  RENDER GRID
+// ═══════════════════════════════════════════
+function render(){
+  const q = searchQ.toLowerCase();
+  let filtered = ITEMS.filter(item => {
+    const matchCat   = activeCat==='All' || item.cat===activeCat;
+    const matchFloor = activeFloor===0 || item.floor===activeFloor;
+    const matchQ     = !q ||
+      item.name.toLowerCase().includes(q) ||
+      item.cat.toLowerCase().includes(q)  ||
+      item.kw.some(k=>k.includes(q));
+    return matchCat && matchFloor && matchQ;
+  });
+
+  const grid  = document.getElementById('grid');
+  const empty = document.getElementById('empty');
+  const rescnt= document.getElementById('rescnt');
+
+  rescnt.textContent = filtered.length + ' item' + (filtered.length!==1?'s':'') + ' found';
+
+  if(!filtered.length){
+    grid.innerHTML = '';
+    empty.classList.add('show');
+    return;
+  }
+  empty.classList.remove('show');
+
+  // Group by floor then by category
+  const grouped = {};
+  filtered.forEach(item => {
+    const fk = item.floor;
+    if(!grouped[fk]) grouped[fk]={};
+    if(!grouped[fk][item.cat]) grouped[fk][item.cat]=[];
+    grouped[fk][item.cat].push(item);
+  });
+
+  let html = '';
+  const floors = Object.keys(grouped).sort((a,b)=>a-b);
+  const showFloorHeaders = activeFloor===0 && !q;
+
+  floors.forEach(fk => {
+    if(showFloorHeaders){
+      html += `<div class="floor-head">🏢 ${FLOOR_NAMES[fk]}</div>`;
+    }
+    Object.keys(grouped[fk]).sort().forEach(cat => {
+      if(activeFloor===0 || Object.keys(grouped[fk]).length>1){
+        html += `<div class="cat-head">📦 ${cat}</div>`;
+      }
+      grouped[fk][cat].forEach(item => {
+        const inCart = cart.includes(item.id);
+        html += `<div class="card${inCart?' added':''}" data-id="${item.id}">
+          <span class="c-emoji">${item.emoji}</span>
+          <div class="c-name">${item.name}</div>
+          <div class="c-cat">${item.cat}</div>
+          <div class="c-loc">📍 <span>Floor ${item.floor}</span> · Aisle ${item.aisle}</div>
+          <button class="c-add" aria-label="${inCart?'Remove from list':'Add to list'}"></button>
+        </div>`;
+      });
+    });
+  });
+
+  grid.innerHTML = html;
+  grid.querySelectorAll('.c-add').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      toggleCart(+btn.closest('.card').dataset.id);
+    });
+  });
+}
+
+// ═══════════════════════════════════════════
+//  CART
+// ═══════════════════════════════════════════
+function toggleCart(id){
+  const idx = cart.indexOf(id);
+  const item = ITEMS.find(i=>i.id===id);
+  if(idx===-1){
+    cart.push(id);
+    showToast('✅ '+item.name+' added to list');
+  } else {
+    cart.splice(idx,1);
+    showToast('🗑️ '+item.name+' removed');
+  }
+  saveCart();
+  updateBadges();
+  render();
+}
+
+function saveCart(){ localStorage.setItem('sg_cart', JSON.stringify(cart)); }
+
+function updateBadges(){
+  const n = cart.length;
+  ['hbadge','nbadge'].forEach(id => {
+    const el = document.getElementById(id);
+    el.textContent = n;
+    el.style.display = n ? 'flex' : 'none';
+  });
+}
+
+function renderCart(){
+  const body = document.getElementById('cartbody');
+  const foot = document.getElementById('cartfoot');
+  if(!cart.length){
+    body.innerHTML = '<div class="cart-empty">🛍️ Your list is empty.<br>Tap + on any item to add it.</div>';
+    foot.style.display = 'none';
+    return;
+  }
+  foot.style.display = 'flex';
+  body.innerHTML = cart.map(id=>{
+    const item = ITEMS.find(i=>i.id===id);
+    if(!item) return '';
+    return `<div class="cart-item">
+      <div class="ci-left">
+        <span class="ci-emoji">${item.emoji}</span>
+        <div>
+          <div class="ci-name">${item.name}</div>
+          <div class="ci-loc">Floor ${item.floor} · Aisle ${item.aisle}</div>
+        </div>
+      </div>
+      <button class="ci-rm" data-id="${item.id}" aria-label="Remove ${item.name}">✕</button>
+    </div>`;
+  }).join('');
+  body.querySelectorAll('.ci-rm').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      toggleCart(+btn.dataset.id);
+      renderCart();
+    });
+  });
+}
+
+function copyList(){
+  const lines = cart.map(id=>{
+    const item = ITEMS.find(i=>i.id===id);
+    return item ? `${item.emoji} ${item.name} — Floor ${item.floor}, Aisle ${item.aisle}` : '';
+  }).filter(Boolean);
+  navigator.clipboard.writeText('🛒 My Shopping List\n\n'+lines.join('\n'))
+    .then(()=>showToast('📋 List copied!'))
+    .catch(()=>showToast('⚠️ Could not copy'));
+}
+
+function clearCart(){
+  cart=[];
+  saveCart();
+  updateBadges();
+  renderCart();
+  render();
+  showToast('🗑️ List cleared');
+}
+
+// ═══════════════════════════════════════════
+//  MODALS
+// ═══════════════════════════════════════════
+function openModal(id){ document.getElementById(id).classList.add('open'); document.body.style.overflow='hidden'; }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); document.body.style.overflow=''; }
+
+// ═══════════════════════════════════════════
+//  TOAST
+// ═══════════════════════════════════════════
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 2000);
+}
+
+// ═══════════════════════════════════════════
+//  SEARCH
+// ═══════════════════════════════════════════
+const si = document.getElementById('si');
+const clrbtn = document.getElementById('clrbtn');
+si.addEventListener('input', ()=>{
+  searchQ = si.value.trim();
+  clrbtn.classList.toggle('show', !!searchQ);
+  render();
+});
+clrbtn.addEventListener('click', ()=>{
+  si.value=''; searchQ='';
+  clrbtn.classList.remove('show');
+  si.focus();
+  render();
+});
+
+// ═══════════════════════════════════════════
+//  EVENT BINDINGS
+// ═══════════════════════════════════════════
+document.getElementById('cartBtn').addEventListener('click', ()=>{ renderCart(); openModal('cartModal'); });
+document.getElementById('mapBtn').addEventListener('click', ()=>openModal('mapModal'));
+document.getElementById('cartClose').addEventListener('click', ()=>closeModal('cartModal'));
+document.getElementById('mapClose').addEventListener('click', ()=>closeModal('mapModal'));
+document.getElementById('copyBtn').addEventListener('click', copyList);
+document.getElementById('clearBtn').addEventListener('click', clearCart);
+document.getElementById('navBrowse').addEventListener('click', ()=>window.scrollTo({top:0,behavior:'smooth'}));
+document.getElementById('navCart').addEventListener('click', ()=>{ renderCart(); openModal('cartModal'); });
+document.getElementById('navMap').addEventListener('click', ()=>openModal('mapModal'));
+
+// Close modals on overlay click
+document.getElementById('cartModal').addEventListener('click', e=>{ if(e.target.id==='cartModal') closeModal('cartModal'); });
+document.getElementById('mapModal').addEventListener('click', e=>{ if(e.target.id==='mapModal') closeModal('mapModal'); });
+
+// ═══════════════════════════════════════════
+//  START
+// ═══════════════════════════════════════════
+init();
+</script>
+</body>
+</html>
